@@ -1,0 +1,62 @@
+{
+ "5785": {
+  "n_tied": 56,
+  "n_runs": 6,
+  "top_choice_identical_in_all_runs": 0.6785714285714286,
+  "mean_modal_share": 0.8988095238095238,
+  "top_choice_identical_within_variant": {
+   "P1": 0.7321428571428571,
+   "P2": 0.7857142857142857
+  },
+  "final_assignment_identical_in_all_runs": 0.5178571428571429,
+  "chance_identical_all_runs": 0.001111817106842674,
+  "share_top_choice_is_first_listed": 0.20833333333333334,
+  "chance_first_listed": 0.18075461245104102,
+  "mean_fallback_rate": 0.6636904761904762,
+  "external_chosen_share": 0.07142857142857142,
+  "external_in_tie_set_share": 0.9464285714285714,
+  "single_faculty_option": 0,
+  "agreement_with_used": null
+ },
+ "5786": {
+  "n_tied": 50,
+  "n_runs": 6,
+  "top_choice_identical_in_all_runs": 0.42,
+  "mean_modal_share": 0.8266666666666667,
+  "top_choice_identical_within_variant": {
+   "P1": 0.66,
+   "P2": 0.62
+  },
+  "final_assignment_identical_in_all_runs": 0.5,
+  "chance_identical_all_runs": 0.00447064765946502,
+  "share_top_choice_is_first_listed": 0.3933333333333333,
+  "chance_first_listed": 0.27366666666666667,
+  "mean_fallback_rate": 0.6566666666666666,
+  "external_chosen_share": 0.22,
+  "external_in_tie_set_share": 0.9,
+  "single_faculty_option": 0,
+  "agreement_with_used": null
+ },
+ "5787": {
+  "n_tied": 20,
+  "n_runs": 6,
+  "top_choice_identical_in_all_runs": 0.65,
+  "mean_modal_share": 0.875,
+  "top_choice_identical_within_variant": {
+   "P1": 0.65,
+   "P2": 0.75
+  },
+  "final_assignment_identical_in_all_runs": 0.8,
+  "chance_identical_all_runs": 0.006946027584876542,
+  "share_top_choice_is_first_listed": 0.4166666666666667,
+  "chance_first_listed": 0.3175,
+  "mean_fallback_rate": 0.5166666666666667,
+  "external_chosen_share": 0.15,
+  "external_in_tie_set_share": 0.85,
+  "single_faculty_option": 0,
+  "agreement_with_used": {
+   "llm_final_vs_used": 0.4333333333333333,
+   "lottery": 0.314
+  }
+ }
+}

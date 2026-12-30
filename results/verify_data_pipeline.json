@@ -1,0 +1,256 @@
+{
+ "years": {
+  "5785": {
+   "model_A": {
+    "n_rows_total": 65,
+    "n_excluded_zero_topic": 4,
+    "n_groups": 61,
+    "n_faculty_with_capacity": 16,
+    "faculty_capacity_total": 57.0,
+    "B": 183,
+    "M": 184,
+    "Wstar": 10607,
+    "n_groups_at_external_in_opt": 4,
+    "expected_at_external": 4.0,
+    "d3_match": true,
+    "tie_set_size": 56,
+    "lp_ilp_disagreements": [],
+    "n_solves_d1d2": 705,
+    "seconds_d1d2": 29.4,
+    "d4": {
+     "complete": false,
+     "n_missing": 3,
+     "feasible": false,
+     "n_inadmissible": 14,
+     "n_capacity_violations": 0,
+     "is_optimal": null,
+     "stage_vector_actual": null,
+     "n_groups_differing_from_x_star": null,
+     "n_differences_inside_D": null,
+     "two_stage_distance": null
+    },
+    "d5": {
+     "found": true,
+     "fields": {
+      "n_groups": {
+       "mine": 61,
+       "theirs": 61,
+       "verdict": "MATCH"
+      },
+      "n_faculty_with_capacity": {
+       "mine": 16,
+       "theirs": 16,
+       "verdict": "MATCH"
+      },
+      "faculty_capacity_total": {
+       "mine": 57.0,
+       "theirs": 57,
+       "verdict": "MATCH"
+      },
+      "stage_vector[0]_groups_at_faculty": {
+       "mine": 57,
+       "theirs": 57.0,
+       "verdict": "MATCH"
+      },
+      "stage_vector[1]_shared_topic_sum": {
+       "mine": 119,
+       "theirs": 119.0,
+       "verdict": "MATCH"
+      },
+      "|D|": {
+       "mine": 56,
+       "theirs": 56,
+       "verdict": "MATCH"
+      },
+      "groups_at_external": {
+       "mine": 4,
+       "theirs": 4,
+       "verdict": "MATCH"
+      }
+     }
+    },
+    "d6": {
+     "count": 100,
+     "reported": "100+",
+     "capped": true
+    }
+   }
+  },
+  "5786": {
+   "model_A": {
+    "n_rows_total": 61,
+    "n_excluded_zero_topic": 5,
+    "n_groups": 56,
+    "n_faculty_with_capacity": 11,
+    "faculty_capacity_total": 45.0,
+    "B": 168,
+    "M": 169,
+    "Wstar": 7690,
+    "n_groups_at_external_in_opt": 11,
+    "expected_at_external": 11.0,
+    "d3_match": true,
+    "tie_set_size": 50,
+    "lp_ilp_disagreements": [],
+    "n_solves_d1d2": 384,
+    "seconds_d1d2": 10.2,
+    "d4": {
+     "complete": false,
+     "n_missing": 4,
+     "feasible": false,
+     "n_inadmissible": 1,
+     "n_capacity_violations": 1,
+     "is_optimal": null,
+     "stage_vector_actual": null,
+     "n_groups_differing_from_x_star": null,
+     "n_differences_inside_D": null,
+     "two_stage_distance": null
+    },
+    "d5": {
+     "found": true,
+     "fields": {
+      "n_groups": {
+       "mine": 56,
+       "theirs": 56,
+       "verdict": "MATCH"
+      },
+      "n_faculty_with_capacity": {
+       "mine": 11,
+       "theirs": 11,
+       "verdict": "MATCH"
+      },
+      "faculty_capacity_total": {
+       "mine": 45.0,
+       "theirs": 45,
+       "verdict": "MATCH"
+      },
+      "stage_vector[0]_groups_at_faculty": {
+       "mine": 45,
+       "theirs": 45.0,
+       "verdict": "MATCH"
+      },
+      "stage_vector[1]_shared_topic_sum": {
+       "mine": 85,
+       "theirs": 85.0,
+       "verdict": "MATCH"
+      },
+      "|D|": {
+       "mine": 50,
+       "theirs": 50,
+       "verdict": "MATCH"
+      },
+      "groups_at_external": {
+       "mine": 11,
+       "theirs": 11,
+       "verdict": "MATCH"
+      }
+     }
+    },
+    "d6": {
+     "count": 100,
+     "reported": "100+",
+     "capped": true
+    }
+   }
+  },
+  "5787": {
+   "model_A": {
+    "n_rows_total": 37,
+    "n_excluded_zero_topic": 0,
+    "n_groups": 37,
+    "n_faculty_with_capacity": 9,
+    "faculty_capacity_total": 34.0,
+    "B": 111,
+    "M": 112,
+    "Wstar": 3882,
+    "n_groups_at_external_in_opt": 3,
+    "expected_at_external": 3.0,
+    "d3_match": true,
+    "tie_set_size": 20,
+    "lp_ilp_disagreements": [],
+    "n_solves_d1d2": 255,
+    "seconds_d1d2": 5.8,
+    "d4": {
+     "complete": true,
+     "n_missing": 0,
+     "feasible": true,
+     "n_inadmissible": 0,
+     "n_capacity_violations": 0,
+     "is_optimal": true,
+     "stage_vector_actual": [
+      34,
+      74
+     ],
+     "n_groups_differing_from_x_star": 14,
+     "n_differences_inside_D": 14,
+     "two_stage_distance": null
+    },
+    "d5": {
+     "found": true,
+     "fields": {
+      "n_groups": {
+       "mine": 37,
+       "theirs": 37,
+       "verdict": "MATCH"
+      },
+      "n_faculty_with_capacity": {
+       "mine": 9,
+       "theirs": 9,
+       "verdict": "MATCH"
+      },
+      "faculty_capacity_total": {
+       "mine": 34.0,
+       "theirs": 34,
+       "verdict": "MATCH"
+      },
+      "stage_vector[0]_groups_at_faculty": {
+       "mine": 34,
+       "theirs": 34.0,
+       "verdict": "MATCH"
+      },
+      "stage_vector[1]_shared_topic_sum": {
+       "mine": 74,
+       "theirs": 74.0,
+       "verdict": "MATCH"
+      },
+      "|D|": {
+       "mine": 20,
+       "theirs": 20,
+       "verdict": "MATCH"
+      },
+      "groups_at_external": {
+       "mine": 3,
+       "theirs": 3,
+       "verdict": "MATCH"
+      }
+     }
+    },
+    "d6": {
+     "count": 100,
+     "reported": "100+",
+     "capped": true
+    }
+   },
+   "model_B": {
+    "stage_vector": [
+     34,
+     0.26666667,
+     18.684285714285718,
+     0.0
+    ],
+    "tie_set_size": 19,
+    "n_solves": 258,
+    "seconds": 4.5,
+    "actual_assignment": {
+     "feasible": true,
+     "stage_vector_actual": [
+      34,
+      0.26666666666666666,
+      18.684285714285718,
+      0.0
+     ],
+     "optimal": true
+    }
+   }
+  }
+ }
+}

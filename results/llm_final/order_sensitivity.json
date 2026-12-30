@@ -1,0 +1,84 @@
+{
+ "5785": {
+  "n_tied": 56,
+  "first_choice_share": {
+   "fixed": 0.3363095238095238,
+   "random": 0.3580952380952381,
+   "best": 0.4761904761904762,
+   "chance": 0.5257440476190476
+  },
+  "random_min_max": [
+   0.25,
+   0.4642857142857143
+  ],
+  "agreement_random_vs_fixed_order": 0.40336309523809527,
+  "worst_case_groups_times_ranked_first": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6
+  ]
+ },
+ "5786": {
+  "n_tied": 50,
+  "first_choice_share": {
+   "fixed": 0.3433333333333333,
+   "random": 0.3344333333333333,
+   "best": 0.41333333333333333,
+   "chance": 0.47300000000000003
+  },
+  "random_min_max": [
+   0.22,
+   0.42
+  ],
+  "agreement_random_vs_fixed_order": 0.4103,
+  "worst_case_groups_times_ranked_first": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   4,
+   6,
+   6
+  ]
+ },
+ "5787": {
+  "n_tied": 20,
+  "first_choice_share": {
+   "fixed": 0.4833333333333334,
+   "random": 0.5103333333333334,
+   "best": 0.5833333333333334,
+   "chance": 0.5591666666666666
+  },
+  "random_min_max": [
+   0.3,
+   0.65
+  ],
+  "agreement_random_vs_fixed_order": 0.4245833333333333,
+  "worst_case_groups_times_ranked_first": [
+   0,
+   0,
+   2,
+   6,
+   6,
+   6,
+   6
+  ]
+ }
+}
