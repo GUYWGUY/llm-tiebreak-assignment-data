@@ -66,7 +66,7 @@ for x in cfg:
 
 print("wrote paper/numbers.tex ;", len(macros), "macros")
 
-# ---- language-model macros: final API runs of 2026-12-09 (code/final_metrics.py). The September runs are not used. ----
+# ---- language-model macros: final API runs of 2026-12-09 (code/final_metrics.py). ----
 _LR = ROOT / "results/llm_final"
 J = lambda n: json.load(open(_LR / n, encoding="utf-8"))
 Mx, Ep, FL, Va = J("metrics.json"), J("epsilon.json"), J("fixed_lottery.json"), J("validation.json")
@@ -74,6 +74,20 @@ Mn = J("manipulation_metrics.json") if (_LR / "manipulation_metrics.json").exist
 U = json.load(open(ROOT / "results/used_assignment_check.json"))
 PEND = "[[M1]]"   # visible marker: the rewriting runs do not exist yet
 macros = []
+_ap = [100 * x["share_tied"] for x in json.load(open(ROOT / "results/second_domain_aamas.json"))["configs"] if "share_tied" in x]
+m("aamasSettings", len(_ap)); m("aamasAbove", sum(z > 90 for z in _ap)); m("aamasMin", f"{min(_ap):.0f}")
+import numpy as np
+def lottery_tv(F, runs=6, reps=20000, seed=1):
+    """Mean over the tied groups of TV(observed shares, mu_g) when the six assignments are drawn from the lottery itself."""
+    w = np.array([v["weight"] for v in F["weights"]]); draw = np.random.default_rng(seed).choice(len(w), size=(reps, runs), p=w / w.sum()); out = []
+    for g, mu in F["marginals"].items():
+        o = list(mu); x = np.array([o.index(v["assignment_on_tied"][g]) for v in F["weights"]])[draw]
+        out.append(sum(abs((x == k).mean(1) - mu[c]) for k, c in enumerate(o)).mean() / 2)
+    return float(np.mean(out))
+_rw = json.load(open(ROOT / "results/llm_final/rewrite_lengths.json"))
+m("rewTexts", _rw["texts"]); m("rewOutside", _rw["outside_20_percent"]); m("rewMin", f"{_rw['min_ratio']:.2f}"); m("rewMax", f"{_rw['max_ratio']:.2f}"); m("rewPerYear", _rw["texts"] // 3); m("rewNoProfile", _rw["targets_without_profile"]["5787"])
+for y in YEARS:
+    m(f"epsTVnull{LABEL[y]}", f"{lottery_tv(FL[y]):.2f}"); m(f"lotT{LABEL[y]}", f"{FL[y]['t_star']:.3f}")
 for y in YEARS:
     L = LABEL[y]; v = Mx[y]; e = Ep[y]; a = Va[y]; P = lambda x: rn(100 * x)
     m(f"llmRuns{L}", v["n_runs"]); m(f"llmSameAll{L}", P(v["top_choice_identical_in_all_runs"])); m(f"llmModal{L}", P(v["mean_modal_share"]))
@@ -81,7 +95,7 @@ for y in YEARS:
     m(f"llmFirstListed{L}", P(v["share_top_choice_is_first_listed"])); m(f"llmChanceFirst{L}", P(v["chance_first_listed"]))
     m(f"llmChanceAll{L}", f"{100 * v['chance_identical_all_runs']:.1f}"); m(f"llmExtInTie{L}", P(v["external_in_tie_set_share"]))
     m(f"llmUnlisted{L}", P(a["group_runs_with_unlisted"] / a["group_runs"])); m(f"llmUnlistedFirst{L}", P(a["unlisted_ranked_first"] / a["group_runs"]))
-    m(f"epsTVmean{L}", f"{e['tv_mean']:.2f}"); m(f"epsTVmax{L}", f"{e['tv_max']:.2f}")
+    m(f"epsTVmean{L}", f"{e['tv_mean'] + 1e-9:.2f}"); m(f"epsTVmax{L}", f"{e['tv_max']:.2f}")
     m(f"epsShift{L}", PEND if e["target_shift_mean"] is None else f"{e['target_shift_mean']:.2f}")
     m(f"lotSupport{L}", e["n_support"]); m(f"lotConst{L}", f"{e['prop2e_constant']:.2f}"); m(f"lotTexact{L}", FL[y]["t_star_exact"])
     m(f"usedUnassigned{L}", U[y]["unassigned"]); m(f"usedNoOverlap{L}", U[y]["pairs_no_shared_topic"]); m(f"usedOverCap{L}", U[y]["supervisors_over_capacity"])

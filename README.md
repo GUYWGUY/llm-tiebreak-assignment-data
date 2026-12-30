@@ -27,6 +27,7 @@ Group and supervisor codes are random, were drawn separately for every year, and
 
 - project descriptions, their rewritten versions and the supervisors' research profiles;
 - the assignments used in practice (their aggregate counts are in `results/used_assignment_check.json`);
+- the supervisors and projects shown in the rating items (the result that uses them is in `results/rating/robustness.csv`);
 - the model's rankings for single groups (aggregate results are in `results/llm_final/`);
 - the age, education and country of residence of single participants (aggregate results are in `results/rating/`);
 - the code of the rating website, the script that anonymised the source files, and the script that built the rating items.
@@ -44,9 +45,9 @@ pip install -r requirements.txt
 python run_all.py --quick
 ```
 
-The quick run took about 35 minutes on a laptop. Everything that depends only on the distributed data is recomputed: the numerical checks of the statements, the optimal values and tie sets under both objectives, their independent verification, and the value t* of the max-min lottery. The optimal lottery is not unique. The one used in the paper is `results/llm_final/fixed_lottery.json`, and a rerun is written to `results/rerun/`.
+The quick run took about 35 minutes on a laptop. Everything that depends only on the distributed data is recomputed: the numerical checks of the statements, the optimal values and tie sets under both objectives, their independent verification, and the value t* of the max-min lottery. The optimal lottery is not unique. The one used in the paper is `results/llm_final/fixed_lottery.json`, and a rerun is written to `results/rerun/`. The reruns of `greenlight_real_data.py` and `verify_data_pipeline.py` write over the files of the same name in `results/`.
 
-`final_runs.py`, `final_metrics.py`, `order_sensitivity.py`, `llm_api_run.py` and `used_assignment_check.py` need inputs that are not distributed. They document how the results were computed. The numbers of Section 6 of the paper are produced from `results/` by `make_paper_numbers.py`, which writes to `paper/`.
+`llm_experiment.py`, `final_runs.py`, `final_metrics.py`, `order_sensitivity.py`, `llm_api_run.py`, `used_assignment_check.py` and `rating_robustness.R` need inputs that are not distributed. They document how the results were computed. The numbers of Section 6 of the paper are produced from `results/` by `make_paper_numbers.py`, which writes to `paper/`.
 
 The reviewer-assignment computation mentioned in the discussion uses PrefLib dataset 00037. Run `code/fetch_preflib_00037.py` and then `code/second_domain_aamas.py`.
 

@@ -1,0 +1,11 @@
+{
+ "texts": 30,
+ "outside_20_percent": 14,
+ "min_ratio": 0.7136,
+ "max_ratio": 1.3965,
+ "targets_without_profile": {
+  "5785": 0,
+  "5786": 0,
+  "5787": 2
+ }
+}

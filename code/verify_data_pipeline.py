@@ -2,7 +2,7 @@
 """
 Independent Verifier (data pipeline) for paper 07 (bounded-influence LLM tie-breaking).
 
-Implements, from scratch, from proofs/STATEMENTS_v4.md and data_anon/README.md only
+Implements, from scratch, from the statements in the paper and the description of the data only
 (NOT from code/greenlight_real_data.py, which was not read):
 
   Model A: single integer objective W = sum_{(g,s) in F} (M + w_gs) x_gs,

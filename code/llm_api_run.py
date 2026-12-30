@@ -1,5 +1,5 @@
 """
-Paper 07: the logged API runs of the language model (planned for 11.12.2026, after ethics approval).
+Paper 07: the logged API runs of the language model (run on 9 December 2026).
 
 Commands
   build    [--out DIR]           task files from the REDACTED texts (private/redactions.json), one per (year, P1|P2, rep 1-3),
@@ -22,7 +22,7 @@ Safety
   * run refuses a task text that still contains a raw placeholder ([ORG], [NAME], ...), a sign of unredacted input.
   * --dry-run never contacts the API: a local stub returns a ranking, so the whole pipeline can be checked on invented texts.
 
-Model and sampling (decide before 11.12, see experiment/README.md)
+Model and sampling 
   MODEL and TEMPERATURE below. temperature=0 is accepted only on models up to Claude Opus 4.6 / Sonnet 4.6 and only on API
   version 2023-06-01, which the Python SDK sends below 2.0.0; hence `anthropic<2` and the explicit header. Current models
   (Claude Opus 4.7 and later) reject any temperature; with them set TEMPERATURE = None and record the deviation.
@@ -201,7 +201,7 @@ def run(d: pathlib.Path, only, dry: bool, demo: bool):
 
 
 # ------------------------------------------------------------------ manipulation study (rewrites through the API)
-# Wording approved by the author on 2026-12-07 (experiment/rewrite_prompt_draft_2026-12-07.md); it gives full text to the
+# Wording approved by the author on 2026-12-07; it gives full text to the
 # description in the paper's appendix ("Rewriting instruction"). Input is always the REDACTED text of the task files.
 REWRITE_PROMPT = """You will receive the description of a capstone project, written by a student group about the
 organisation they work with, and the research profile of one faculty member.

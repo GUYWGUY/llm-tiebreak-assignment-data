@@ -3,7 +3,7 @@
 Reads  private/runs_final/run_<year>_<P1|P2>_r<rep>.json (code/final_runs.py), private/runs_manip/run_<year>_M1_r<rep>.json (final_runs.py --m1), private/tasks_final/ (candidate order, rewrite inputs)
        and results/llm_final/fixed_lottery.json (the exact lottery; depends on the data only, not on any model run).
 Writes results/llm_final/{metrics,epsilon,validation}.json and, once the nine M1 runs exist, manipulation_metrics.json.
-Aggregates only: no texts and no profiles. The September runs in results/llm_experiment/ are not used.
+Aggregates only: no texts and no profiles.
 Difference from llm_experiment.metrics: the external supervisor was not listed as a candidate, so chance levels use the faculty options only.
 """
 import collections, json, pathlib, sys

@@ -1,10 +1,10 @@
 """Apply Algorithm 1 (code/llm_experiment.py `run`) to the rankings of the final API run (2026-12-09).
 
 Reads  private/tasks_final/rankings/rank_<year>_<P1|P2>_r<rep>.json  (written by code/llm_api_run.py run)
-Writes private/runs_final/run_<year>_<P>_r<rep>.json, NOT results/llm_experiment/ (the September runs stay unchanged).
+Writes private/runs_final/run_<year>_<P>_r<rep>.json.
 Refuses dry-run rankings: every ranking must match a non-dry-run API log of the same input hash.
 
-Then: python -I experiment/build_items.py --runs-dir private/runs_final --runs "run_{year}_*.json" --tag final-v1
+The rating items were then built from these runs.
 """
 import json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]

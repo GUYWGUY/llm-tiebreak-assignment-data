@@ -18,8 +18,8 @@ def ties(shared, operational, options, path=None):
             for i, q in enumerate(v): a.text(i + d, q + 1.5, f"{q:.0f}", ha="center", va="bottom", fontsize=7)
         a.set_xticks(x, ["Year 1", "Year 2", "Year 3"]); a.set(ylabel="Tied groups (%)", ylim=(0, 125), yticks=range(0, 101, 25)); a.legend(ncol=2, loc="upper center", columnspacing=.8, handlelength=1.0, handletextpad=.4, borderaxespad=0, fontsize=7.5); a.tick_params(axis="x", length=0)
         m = max(max(o) for o in options)
-        for o, c, k, i in zip(options, COL, MARK, (1, 2, 3)): b.plot(range(1, m + 1), [100 * sum(z == q for z in o) / len(o) for q in range(1, m + 1)], color=c, marker=k, ms=3.2, label=f"Year {i}", clip_on=False)
-        b.set(xlabel="Other options of a tied group", ylabel="Share of tied groups (%)", xticks=range(1, m + 1), ylim=(0, 55)); b.legend(); panel(a, "a"); panel(b, "b"); return finish(fig, path)
+        for o, c, i in zip(options, COL, (1, 2, 3)): b.bar(np.arange(1, m + 1) + (i - 2) * .28, [100 * sum(z == q for z in o) / len(o) for q in range(1, m + 1)], .28, color=c, label=f"Year {i}")
+        b.set(xlabel="Further options of a tied group", ylabel="Share of tied groups (%)", xticks=range(1, m + 1), ylim=(0, 55)); b.legend(); panel(a, "a"); panel(b, "b"); return finish(fig, path)
 
 def ratings(rows, items, path=None):
     """rows: list of (label, estimate, low, high, bold) in percent or None for a gap; items: per year, arrays (rank, share, low, high) in percent."""
@@ -28,9 +28,9 @@ def ratings(rows, items, path=None):
         for r in rows:
             if r is None: y -= .5; continue
             y -= 1; c = "#000000" if r[4] else COL[0]; a.plot(r[2:4], [y, y], color=c, lw=1.9 if r[4] else 1.1); a.plot(r[1], y, "D" if r[4] else "o", color=c, ms=4.4 if r[4] else 3.2); tk.append((y, r[0]))
-        a.axvline(50, color=GREY, ls="--", lw=.8, zorder=0); a.set_yticks([t[0] for t in tk], [t[1] for t in tk]); a.tick_params(axis="y", length=0); a.set(xlabel="Model's project chosen (%)", xlim=(22, 68), xticks=(30, 40, 50, 60))
+        a.axvline(50, color=GREY, ls="--", lw=.8, zorder=0); a.set_yticks([t[0] for t in tk], [t[1] for t in tk]); a.tick_params(axis="y", length=0); a.set(xlabel="Estimated probability (%)", xlim=(22, 68), xticks=(30, 40, 50, 60))
         for (r, s, lo, hi), c, k, i in zip(items, COL, MARK, (1, 2, 3)): b.vlines(r, lo, hi, color=c, lw=.7, alpha=.55); b.plot(r, s, k, ms=2.8, color=c, label=f"Year {i}")
-        b.axhline(50, color=GREY, ls="--", lw=.8, zorder=0); b.set(xlabel="Items, ordered by share", ylabel="Model's project chosen (%)", ylim=(0, 100), xlim=(-1, 75)); b.legend(loc="upper left", handletextpad=.3); panel(a, "a"); panel(b, "b"); return finish(fig, path)
+        b.axhline(50, color=GREY, ls="--", lw=.8, zorder=0); b.set(xlabel="Items, ordered by share", ylabel="Share of ratings (%)", ylim=(0, 100), xlim=(-1, 75)); b.legend(loc="upper left", handletextpad=.3); panel(a, "a"); panel(b, "b"); return finish(fig, path)
 
 def position(mid, low, high, path=None):
     """Three curves in percent over the positions: model's project chosen, agreement with the others, no real difference."""

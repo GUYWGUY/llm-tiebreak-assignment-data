@@ -3,7 +3,7 @@ Second-domain illustration (paper 07): reviewer-paper assignment on PrefLib data
 (AAMAS bidding data), file 00037-00000003 (AAMAS 2021). The raw files are NOT in the
 repository; run code/fetch_preflib_00037.py first (licence reasoning: data_public/README.md).
 
-Model (maps to proofs/STATEMENTS_v4.md with papers = groups, reviewers = supervisors):
+Model (maps to the statements in the paper with papers = groups, reviewers = supervisors):
   scores   yes = 3, maybe = 2, no bid = 1, conflict = inadmissible (variant A, primary);
            variant B (sensitivity): no bid = "no" = inadmissible, so only yes / maybe pairs.
   sum_r x_pr = k for every kept paper (k = 1 or 3), sum_p x_pr <= c_r, x in {0,1}.
