@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Executed verifier for STATEMENT_L2_v1.md (Lemma 2: tie set from one optimum,
+Executed verifier for a second way to find the tied groups (tie set from one optimum,
 via min-cost-flow residual network / SCC characterisation).
 
 Verifier role: report PASS/FAIL ONLY from executed code (brute force +
